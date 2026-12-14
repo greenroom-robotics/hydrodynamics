@@ -3,7 +3,7 @@
 <package format="3">
 
   <name>hydrodynamics</name>
-  <version>0.0.1</version>
+  <version>1.0.0</version>
   <description>A collection of wrapper classes for hydrodynamic parameters.</description>
 
   <maintainer email="evanp922@gmail.com">Evan Palmer</maintainer>
