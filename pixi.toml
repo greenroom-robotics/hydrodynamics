@@ -15,7 +15,7 @@ extras = ["test"]
 
 [package]
 name        = "hydrodynamics"
-version     = "1.0.0"
+version     = "1.0.1"
 description = "A collection of wrapper classes for hydrodynamic parameters."
 license     = "MIT"
 authors     = ["Evan Palmer <evanp922@gmail.com>"]
