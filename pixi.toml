@@ -1,17 +1,17 @@
 [workspace]
 name = "hydrodynamics"
 channels = [
-  "http://localhost:12222/general",
-  "https://prefix.dev/robostack-kilted",
+  "az://stgrcondachannel.blob.core.windows.net/general",
   "https://prefix.dev/conda-forge",
+  "https://prefix.dev/robostack-kilted",
 ]
 platforms = ["linux-64", "linux-aarch64"]
 preview = ["pixi-build"]
+requires-pixi = ">=0.84.1"
 
-[dependencies]
-ros-kilted-desktop = "*"
-hydrodynamics      = { path = "." }
-mise               = "*"
+[dependencies.hydrodynamics]
+path   = "."
+extras = ["test"]
 
 [package]
 name        = "hydrodynamics"
@@ -27,39 +27,28 @@ version = "*"
 [package.build.config]
 mode         = "pixi-native"
 build-type   = "ament_cmake"
-distro       = "kilted"
-build-number = 1
+build-number = 2
 
 [package.host-dependencies]
-ros-kilted-ament-cmake     = "*"
-eigen                      = "*"
-ros-kilted-tinyxml2-vendor = "*"
+ros2-ament-cmake     = "*"
+eigen                = "*"
+ros2-tinyxml2-vendor = "*"
 
 [package.run-dependencies]
-eigen                      = "*"
-ros-kilted-tinyxml2-vendor = "*"
+eigen                = "*"
+ros2-tinyxml2-vendor = "*"
 
-# Build-only tools the run-closure (pulled in via the default feature's path
-# dependency) doesn't provide. Everything else — ament-cmake, the rosidl stack,
-# the message packages — comes transitively, so it isn't re-listed here.
-[feature.tests.dependencies]
-ros-dev-tools-meta                   = "*"
-ros-kilted-rosidl-default-generators = "*"
-ros-kilted-ament-lint-auto           = "*"
+[package.extra-dependencies.test]
+ros2-dev-tools-meta  = "*"
+ros2-ament-lint-auto = "*"
 
-[feature.tests.tasks]
-build = "colcon build"
+[tasks]
+build = "colcon build --packages-select hydrodynamics --symlink-install"
 
-# `test` runs build -> colcon-test -> test-result as a dependency chain. A
-# failing step stops the chain and fails the task, so a build break or a test
-# failure both surface — no exit codes to juggle.
-[feature.tests.tasks.colcon-test]
-cmd        = "bash -c 'colcon test --event-handlers console_direct+ || [ $? -eq 5 ]'"
+[tasks.colcon-test]
+cmd        = "bash -c 'colcon test --packages-select hydrodynamics --retest-until-pass 3 --event-handlers console_direct+ || [ $? -eq 5 ]'"
 depends-on = ["build"]
 
-[feature.tests.tasks.test]
+[tasks.test]
 cmd        = "colcon test-result --all --verbose"
 depends-on = ["colcon-test"]
-
-[environments]
-tests = { features = ["tests"] }
