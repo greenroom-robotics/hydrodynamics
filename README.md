@@ -5,12 +5,10 @@ hydrodynamic parameters and performing forward/inverse dynamics.
 
 ## Installation
 
-hydrodynamics supports ROS 2 Jazzy and Rolling. To install and use
-this library in your own project, clone this repository to your workspace:
+hydrodynamics is built as a pixi package. To build and test it:
 
 ```bash
-cd path/to/ws_ros/src
-git clone git@github.com:Robotic-Decision-Making-Lab/hydrodynamics.git
+pixi run test
 ```
 
 ## Getting Started
