@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.23)
+cmake_minimum_required(VERSION 3.30)
 project(hydrodynamics)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "(GNU|Clang)")
